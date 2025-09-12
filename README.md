@@ -1,10 +1,12 @@
 # GurtLib
-GurtLib is a lightweight Python library for building simple web applications. It serves as an HTTP server that can handle secure connections using TLS and route incoming requests to specific functions based on the URL path. It's designed to be a straightforward gateway for serving content and handling basic web logic.
+GurtLib is a lightweight Python library for building Gurt web applications. It serves as an Gurt server that can route incoming requests to specific functions based on the URL path. It's designed to be a straightforward framework for serving content and handling web logic.
 
 **Key Features**
-- URL Routing: GurtLib allows developers to define URL routes using a decorator-based syntax (@app.route("/path")). It supports dynamic URL parameters (e.g., <id>) to capture variable parts of a URL and pass them to the corresponding function.
-- Templating: GurtLib includes a templating system that allows for HTML file rendering. It can render a view file, inject it into a main layout file, and replace placeholder variables ({{ variable }}) with provided data. This helps separate the presentation layer from the application logic.
-- Static File Serving: The framework can automatically serve static files (e.g., CSS, JavaScript) from a designated static directory, handling common assets without needing a dedicated route for each file.
+- **URL Routing**: GurtLib allows developers to define URL routes using a decorator-based syntax (@app.route("/path")). It supports dynamic URL parameters (e.g., <id>) to capture variable parts of a URL and pass them to the corresponding function.
+- **Templating**: GurtLib includes a templating system that allows for HTML file rendering. It can render a view file, inject it into a main layout file, and replace placeholder variables ({{ variable }}) with provided data. This helps separate the presentation layer from the application logic.
+- **Static File Serving**: The framework can automatically serve static files (e.g., CSS, JavaScript) from a designated static directory, handling common assets without needing a dedicated route for each file.
+
+<br>
 
 **To Do**
 - Add support for different types of requests (PATCH, DELETE, PUT, POST)
