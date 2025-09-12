@@ -1,12 +1,14 @@
 # GurtLib
-GurtLib is aimed to be very similar to Flask.
+GurtLib is a lightweight Python library for building simple web applications. It serves as an HTTP server that can handle secure connections using TLS and route incoming requests to specific functions based on the URL path. It's designed to be a straightforward gateway for serving content and handling basic web logic.
 
-Features:
-- Static File Serving
-- Templating
-- File Rendering
-- URL Parameters
-- (soon) JSON server responses
+**Key Features**
+- URL Routing: GurtLib allows developers to define URL routes using a decorator-based syntax (@app.route("/path")). It supports dynamic URL parameters (e.g., <id>) to capture variable parts of a URL and pass them to the corresponding function.
+- Templating: GurtLib includes a templating system that allows for HTML file rendering. It can render a view file, inject it into a main layout file, and replace placeholder variables ({{ variable }}) with provided data. This helps separate the presentation layer from the application logic.
+- Static File Serving: The framework can automatically serve static files (e.g., CSS, JavaScript) from a designated static directory, handling common assets without needing a dedicated route for each file.
+
+**To Do**
+- Add support for different types of requests (PATCH, DELETE, PUT, POST)
+- Add support for multiple layout files
 
 ## File Structure
 The default file structure (currently can't be changed) is:
