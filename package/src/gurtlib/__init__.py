@@ -186,7 +186,7 @@ class Gurt:
                     path_params = match.groupdict()
                     break
             
-            if matched_handler:
+            if matched_handler: # routes
                 try:
                     response = matched_handler(**path_params)
                     
@@ -202,7 +202,7 @@ class Gurt:
                 except Exception as e:
                     traceback.print_exc()
                     send_gurt_error(tls_conn, 500, "Internal Server Error")
-            elif Path("static", path.split("/", 1)[1]).exists():
+            elif Path("static", path.split("/", 1)[1]).exists(): # Serve static files
                 file = Path("static", path.split("/", 1)[1])
                 with open(file, "r") as f:
                     body = f.read()
@@ -220,6 +220,9 @@ class Gurt:
             conn.close()
 
     def render(self, filePath: str, **vars) -> dict:
+        """
+        Render a file into a template
+        """
         layout_path = Path(self.layouts_dir, "main.gurt")
         if not layout_path.exists():
             raise FileNotFoundError(f"Layout file not found: {layout_path}")
@@ -241,6 +244,9 @@ class Gurt:
         }
 
     def render_file(self, filePath: str, **vars) -> dict:
+        """
+        Render a file without any template
+        """
         view_path = Path(self.views_dir, filePath)
         if not view_path.exists():
             raise FileNotFoundError(f"View file not found: {view_path}")
