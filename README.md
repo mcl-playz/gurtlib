@@ -12,23 +12,6 @@ GurtLib is a lightweight Python library for building Gurt web applications. It s
 - Add support for different types of requests (PATCH, DELETE, PUT, POST)
 - Add support for multiple layout files
 
-## File Structure
-The default file structure (currently can't be changed) is:
-```
-examplegurtserver
-├── certs
-│   ├── cert.pem
-│   └── key.pem
-├── src
-│   ├── layouts
-│   │   └── main.gurt
-│   └── views
-│       ├── index.gurt
-│       ├── nolayout.gurt
-│       └── post.gurt
-└── main.py
-```
-
 ## An example server
 ### main.py
 ```py
