@@ -1,0 +1,12 @@
+<head>
+    <title>GurtLib Documentation</title>
+    <style>
+        body {
+            font-sans
+        }
+    </style>
+</head>
+<body>
+    <h1>
+    {{{ body }}}
+</body>

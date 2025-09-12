@@ -20,49 +20,7 @@ def rfc1123_date(ts: Optional[float] = None) -> str:
 def log(msg: str):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
-def ensure_self_signed_certificate(cert_path: str, key_path: str):
-    from cryptography import x509
-    from cryptography.x509.oid import NameOID
-    from cryptography.hazmat.primitives import hashes, serialization
-    from cryptography.hazmat.primitives.asymmetric import rsa
-
-    if os.path.exists(cert_path) and os.path.exists(key_path):
-        return
-    log("Generating self-signed certificate...")
-
-    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    subject = issuer = x509.Name([
-        x509.NameAttribute(NameOID.COUNTRY_NAME, u"AU"),
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, u"GurtServer"),
-        x509.NameAttribute(NameOID.COMMON_NAME, u"localhost"),
-    ])
-
-    cert = (
-        x509.CertificateBuilder()
-        .subject_name(subject)
-        .issuer_name(issuer)
-        .public_key(key.public_key())
-        .serial_number(int(time.time()))
-        .not_valid_before(datetime.utcnow())
-        .not_valid_after(datetime.utcnow().replace(year=datetime.now(timezone.utc).year + 1))
-        .sign(key, hashes.SHA256())
-    )
-
-    with open(key_path, "wb") as f:
-        f.write(
-            key.private_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PrivateFormat.TraditionalOpenSSL,
-                encryption_algorithm=serialization.NoEncryption(),
-            )
-        )
-    with open(cert_path, "wb") as f:
-        f.write(cert.public_bytes(serialization.Encoding.PEM))
-
-    log("Certificate generated.")
-
 def build_tls_context(cert_file: str, key_file: str) -> ssl.SSLContext:
-    ensure_self_signed_certificate(cert_file, key_file)
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     try:
         ctx.minimum_version = ssl.TLSVersion.TLSv1_3
