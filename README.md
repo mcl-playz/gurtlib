@@ -1,4 +1,14 @@
 # GurtLib
+GurtLib is aimed to be very similar to Flask.
+
+Features:
+- Static File Serving
+- Templating
+- File Rendering
+- URL Parameters
+- (soon) JSON server responses
+
+## File Structure
 The default file structure (currently can't be changed) is:
 ```
 examplegurtserver
@@ -16,8 +26,8 @@ examplegurtserver
 ```
 
 ## An example server
+### main.py
 ```py
-# main.py
 from gurtlib import Gurt
 
 app = Gurt()
