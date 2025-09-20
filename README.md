@@ -11,6 +11,7 @@ GurtLib is a lightweight Python library for building Gurt web applications. It s
 **To Do**
 - Add support for different types of requests (PATCH, DELETE, PUT, POST)
 - Add support for multiple layout files
+- Add query parameter support
 
 ## An example server
 ### main.py
